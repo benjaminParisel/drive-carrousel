@@ -103,7 +103,7 @@ export async function generateMetadata({ params }: FolderPageProps) {
     const folderInfo = await getFolderInfo(id);
     if (folderInfo) {
       return {
-        title: `${folderInfo.name} - Galerie Google Drive`,
+        title: `${folderInfo.name} - Concours déguisement 2G2F 2026`,
         description: `Parcourez les images du dossier ${folderInfo.name}`,
       };
     }
@@ -112,6 +112,6 @@ export async function generateMetadata({ params }: FolderPageProps) {
   }
 
   return {
-    title: "Dossier - Galerie Google Drive",
+    title: "Concours déguisement 2G2F 2026",
   };
 }

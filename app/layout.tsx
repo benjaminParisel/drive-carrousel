@@ -3,7 +3,7 @@ import "./globals.css";
 import AutoReload from "@/components/AutoReload";
 
 export const metadata: Metadata = {
-  title: "Galerie Google Drive",
+  title: "Concours déguisement 2G2F",
   description: "Visualisez les images de votre Google Drive partagé",
   keywords: ["galerie", "images", "google drive", "diaporama"],
 };

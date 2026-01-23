@@ -79,7 +79,7 @@ export async function listFolders(parentId: string): Promise<DriveFolder[]> {
   const query = `'${parentId}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`;
   const files = await fetchFromDrive(query, "id,name,mimeType");
 
-  return files.sort((a, b) => a.name.localeCompare(b.name));
+  return files.sort((a, b) => b.name.localeCompare(a.name));
 }
 
 export async function listImages(parentId: string): Promise<DriveFile[]> {

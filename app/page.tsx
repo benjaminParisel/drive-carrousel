@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import { listFolders, listImages, getRootFolderId } from "@/lib/google-drive";
-import FolderCard from "@/components/FolderCard";
-import ImageGrid from "@/components/ImageGrid";
-import Loading, { FolderSkeleton, GridSkeleton } from "@/components/Loading";
+import { FolderSkeleton, GridSkeleton } from "@/components/Loading";
 import HomeClient from "./home-client";
 
 async function RootFolderContent() {
+  const formUrl = process.env.GOOGLE_FORM_URL;
+
   try {
     const rootId = getRootFolderId();
     const [folders, images] = await Promise.all([
@@ -13,7 +13,7 @@ async function RootFolderContent() {
       listImages(rootId),
     ]);
 
-    return <HomeClient folders={folders} images={images} />;
+    return <HomeClient folders={folders} images={images} formUrl={formUrl} />;
   } catch (error) {
     return (
       <div className="text-center py-12">
@@ -69,10 +69,10 @@ export default function HomePage() {
     <div>
       <header className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          Galerie Google Drive
+          Concours déguisement 2G2F 2026
         </h1>
         <p className="text-gray-500 dark:text-gray-400">
-          Parcourez les dossiers et images de la galerie
+          Participez et voter pour le concours déguisement
         </p>
       </header>
 
